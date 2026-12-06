@@ -1,0 +1,5 @@
+To open the website:
+1. Start the backend first using START_BACKEND.bat.
+2. Open BankSystem_Frontend in Visual Studio Code.
+3. Right-click index.html and choose Open with Live Server.
+4. Keep both the backend terminal and browser open.

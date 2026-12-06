@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BankSystem | Online Banking</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home"><span class="brand-icon">B</span> BankSystem</a>
+    <nav>
+      <button class="nav-link" data-page="home">Home</button>
+      <button class="nav-link" data-page="register">Create Account</button>
+      <button class="nav-link" data-page="login">Customer Login</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="homePage" class="page active">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">SIMPLE • SECURE • CONVENIENT</p>
+          <h1>Your money,<br><span>managed simply.</span></h1>
+          <p class="hero-copy">Access your account, check your balance and manage everyday banking in one place.</p>
+          <div class="hero-actions">
+            <button class="btn primary" data-page="login">Customer Login</button>
+            <button class="btn secondary" data-page="register">Open an Account</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="card-top"><span>BankSystem</span><span>••••</span></div>
+          <p class="card-label">AVAILABLE BALANCE</p>
+          <h2>₹ XX,XXX.XX</h2>
+          <div class="card-bottom"><span>YOUR BANKING PARTNER</span><span>**** **** **** 1001</span></div>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-icon">↗</div><h3>Quick Transfers</h3><p>Transfer money between registered accounts.</p></article>
+        <article class="feature"><div class="feature-icon">₹</div><h3>Account Overview</h3><p>View your account type and current balance.</p></article>
+        <article class="feature"><div class="feature-icon">▤</div><h3>Transaction History</h3><p>Review deposits, withdrawals and transfers.</p></article>
+      </div>
+      <p class="notice">Connected mode: account operations are sent to your Spring Boot backend.</p>
+    </section>
+
+    <section id="registerPage" class="page">
+      <div class="form-card">
+        <p class="eyebrow">GET STARTED</p><h2>Create your bank account</h2>
+        <p class="muted">Enter your details to create an account on the backend.</p>
+        <form id="registerForm">
+          <label>Customer name<input id="regName" type="text" placeholder="Enter your full name" required></label>
+          <label>Address<input id="regAddress" type="text" placeholder="Enter your address" required></label>
+          <label>Phone number<input id="regPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required></label>
+          <label>Choose 4-digit PIN<input id="regPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" required></label>
+          <label>Account type<select id="regType" required><option value="SAVINGS">Savings Account</option><option value="CURRENT">Current Account</option></select></label>
+          <label>Opening deposit (₹)<input id="regOpening" type="number" min="0" step="0.01" value="0" required></label>
+          <button class="btn primary full" type="submit">Create Account</button>
+          <p id="registerMessage" class="message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="loginPage" class="page">
+      <div class="form-card narrow">
+        <p class="eyebrow">WELCOME BACK</p><h2>Customer login</h2>
+        <p class="muted">Sign in using your account number and PIN.</p>
+        <form id="loginForm">
+          <label>Account number<input id="loginAccount" type="text" inputmode="numeric" placeholder="Example: 1001" required></label>
+          <label>4-digit PIN<input id="loginPin" type="password" inputmode="numeric" maxlength="4" placeholder="Enter your PIN" required></label>
+          <button class="btn primary full" type="submit">Login</button>
+          <p id="loginMessage" class="message" aria-live="polite"></p>
+        </form>
+        <p class="small muted">No account? <button class="text-button" data-page="register">Create one</button></p>
+        <div class="demo-hint">Create an account first using the registration page.</div>
+      </div>
+    </section>
+
+    <section id="dashboardPage" class="page">
+      <div class="dashboard-heading">
+        <div><p class="eyebrow">CUSTOMER DASHBOARD</p><h2>Welcome, <span id="customerName">Customer</span></h2><p class="muted">Here is your account summary.</p></div>
+        <button id="logoutBtn" class="btn secondary">Logout</button>
+      </div>
+      <div class="summary-grid">
+        <article class="summary-card balance-card"><p>Available balance</p><h2 id="balanceValue">₹0.00</h2><span id="accountTypeLabel">Savings Account</span></article>
+        <article class="summary-card"><p>Account number</p><h2 id="accountNumberValue">—</h2><span>BankSystem account</span></article>
+        <article class="summary-card"><p>Mobile number</p><h2 id="phoneValue">—</h2><span id="customerAddress">—</span></article>
+      </div>
+      <div class="operations-grid">
+        <article class="panel">
+          <h3>Banking operations</h3>
+          <div class="operation-buttons">
+            <button class="operation" data-operation="deposit"><span>＋</span>Deposit</button>
+            <button class="operation" data-operation="withdraw"><span>－</span>Withdraw</button>
+            <button class="operation" data-operation="transfer"><span>⇄</span>Transfer</button>
+            <button class="operation" data-operation="details"><span>▤</span>Account details</button>
+          </div>
+          <div id="operationArea" class="operation-area"><p class="muted">Choose an operation above to continue.</p></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><h3>Recent transactions</h3><span class="pill">History</span></div>
+          <div id="transactionList" class="transaction-list"><p class="muted">No transactions yet.</p></div>
+        </article>
+      </div>
+      <p class="notice">Connected mode: transactions are processed by the Spring Boot backend.</p>
+    </section>
+  </main>
+
+  <footer><span>© 2026 BankSystem</span><span>Student project frontend</span></footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
